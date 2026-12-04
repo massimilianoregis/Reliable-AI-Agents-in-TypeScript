@@ -1,4 +1,4 @@
--- Design migration: NOT executed in the available environment.
+-- Teaching migration used by the disposable PostgreSQL lab.
 BEGIN;
 CREATE TABLE reorder (
  tenant_id text NOT NULL, id uuid NOT NULL, intent_key uuid NOT NULL,

@@ -26,4 +26,4 @@ Only one proposal reserves the active slot; confirmed incoming stock prevents an
 
 ## Scope and limitations
 
-Single-process guard only. Test the partial unique index and reservation transaction with independent PostgreSQL connections.
+The original memory test remains useful. The [durable lab](../../docs/postgres-lab.md) additionally checks the active-slot index, concurrent approval using independent pools and atomic incoming reservation. Concurrent planning transactions and a full reservation-aware planning adapter remain exercises.

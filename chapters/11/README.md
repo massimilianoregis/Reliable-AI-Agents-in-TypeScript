@@ -27,3 +27,5 @@ The event may be delivered twice; the consumer's guarded claim prevents a second
 ## Scope and limitations
 
 Memory test covers guarded redelivery only; durable relay and broker crash exercise not implemented.
+
+The [PostgreSQL lab](../../docs/postgres-lab.md) also implements atomic approval and outbox insertion. The broker relay and its failure windows remain design exercises.
