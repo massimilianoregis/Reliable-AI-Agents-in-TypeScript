@@ -1,1 +1,21 @@
-{"name":"reliable-ai-agents-labs","private":true,"type":"module","engines":{"node":">=22.16"},"scripts":{"test":"node --experimental-strip-types --test chapters/01/lab.test.ts tests/*.test.ts","typecheck":"tsc --noEmit"},"devDependencies":{"typescript":"5.8.3","@types/node":"22.19.7"}}
+{
+  "name": "reliable-ai-agents-labs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test chapters/01/lab.test.ts tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:postgres": "node --experimental-strip-types --test tests/postgres.test.ts"
+  },
+  "dependencies": {
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/node": "22.19.7",
+    "@types/pg": "8.11.10"
+  }
+}

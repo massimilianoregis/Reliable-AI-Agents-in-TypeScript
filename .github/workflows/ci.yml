@@ -7,11 +7,29 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: lab
+          POSTGRES_DB: restaurant
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d restaurant"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RUN_POSTGRES_LAB: '1'
+      RESTAURANT_DB: postgres://postgres:lab@127.0.0.1:5432/restaurant
+      SUPPLIER_DB: postgres://postgres:lab@127.0.0.1:5432/supplier
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
       - run: npm install
+      - run: node --input-type=module -e "import pg from 'pg'; const c=new pg.Client({connectionString:process.env.RESTAURANT_DB}); await c.connect(); await c.query('CREATE DATABASE supplier'); await c.end();"
       - run: npm test
       - run: npm run typecheck
