@@ -7,7 +7,7 @@ import { inTx } from "../src/postgres-runtime.ts";
 
 // Fixed test customer; not an authentication implementation.
 export async function startDurableSupplier(pool:Pool,customer:string) {
-  let requests=0;
+  let requests=0;let dropNext=false;
   const server=createServer(async(req,res)=>{
     try {
       if(req.method==="POST" && req.url==="/orders"){
@@ -24,6 +24,7 @@ export async function startDurableSupplier(pool:Pool,customer:string) {
           return {...r.rows[0].body,id:r.rows[0].receipt_id} as Receipt;
         });
         if(!receipt){res.writeHead(409).end();return;}
+        if(dropNext){dropNext=false;res.destroy();return;}
         res.setHeader("content-type","application/json");res.end(JSON.stringify(receipt));return;
       }
       if(req.method==="GET"&&req.url?.startsWith("/orders/")){
@@ -35,6 +36,6 @@ export async function startDurableSupplier(pool:Pool,customer:string) {
     }catch{if(!res.headersSent)res.writeHead(500);res.end();}
   });
   await new Promise<void>(resolve=>server.listen(0,"127.0.0.1",resolve));
-  return {origin:"http://127.0.0.1:"+(server.address() as AddressInfo).port,requests:()=>requests,
+  return {origin:"http://127.0.0.1:"+(server.address() as AddressInfo).port,requests:()=>requests,dropAfterCommit:()=>{dropNext=true;},
     close:()=>new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()))};
 }
