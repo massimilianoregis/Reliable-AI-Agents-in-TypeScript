@@ -1,0 +1,26 @@
+# Chapter resources
+
+- [Chapter 1 — The Order That Arrived Twice](./01/)
+- [Chapter 2 — Anatomy of a Reliable Agent](./02/)
+- [Chapter 3 — Autonomy vs. Determinism](./03/)
+- [Chapter 4 — Building the Restaurant Reorder Agent](./04/)
+- [Chapter 5 — Tools Are Contracts](./05/)
+- [Chapter 6 — Workflows as State Machines](./06/)
+- [Chapter 7 — Human-in-the-Loop](./07/)
+- [Chapter 8 — Idempotency and Duplicate Prevention](./08/)
+- [Chapter 9 — Timeouts, Retries, and Uncertain Outcomes](./09/)
+- [Chapter 10 — Durable Execution](./10/)
+- [Chapter 11 — Events, Queues, and the Transactional Outbox](./11/)
+- [Chapter 12 — Recovering After a Crash](./12/)
+- [Chapter 13 — Reconciliation and Compensation](./13/)
+- [Chapter 14 — Concurrency and Race Conditions](./14/)
+- [Chapter 15 — Security and Agent Permissions](./15/)
+- [Chapter 16 — Testing Non-Deterministic Systems](./16/)
+- [Chapter 17 — Fault Injection](./17/)
+- [Chapter 18 — Observability and Auditability](./18/)
+- [Chapter 19 — Evaluating Agent Reliability](./19/)
+- [Chapter 20 — From Autonomous to Deterministic](./20/)
+- [Chapter 21 — The Complete Production Workflow](./21/)
+- [Chapter 22 — The Production Readiness Checklist](./22/)
+
+These pages link to shared runnable labs or clearly labeled design exercises. They are not independent release tags.
