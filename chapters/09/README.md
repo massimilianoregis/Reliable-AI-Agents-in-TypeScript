@@ -27,3 +27,5 @@ Replay is denied at the strict deadline boundary; exhaustion of maxAttempts also
 ## Scope and limitations
 
 Deadline inputs are trusted fixtures; derive them from durable first-dispatch time in production.
+
+The [durable replay lab](../../docs/postgres-lab.md) persists the first claim deadline and attempt count, and tests expired and exhausted replay budgets. The local deadline does not enforce a real provider's processing time.

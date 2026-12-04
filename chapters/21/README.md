@@ -30,3 +30,5 @@ Run `npm test` to include the non-idempotent supplier case. Its ambiguous write 
 ## Scope
 
 This lab uses a real local HTTP connection, a scripted model, trusted principal and clock fixtures, and in-memory records on both sides. The supplier does not persist across process restarts. For a separate persistent lookup-only crash scenario, use the [PostgreSQL laboratory](../../docs/postgres-lab.md). Production authentication and actual supplier contracts remain separate acceptance gates. See [coverage and limitations](../../docs/chapter-map.md).
+
+The [durable lab](../../docs/postgres-lab.md) now includes a second scenario with a lost response and persistent replay claim. It complements rather than replaces the original narrative lab.

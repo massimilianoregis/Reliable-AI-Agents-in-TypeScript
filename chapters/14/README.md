@@ -26,4 +26,4 @@ Only one proposal reserves the active slot; confirmed incoming stock prevents an
 
 ## Scope and limitations
 
-The original memory test remains useful. The [durable lab](../../docs/postgres-lab.md) additionally checks the active-slot index, concurrent approval using independent pools and atomic incoming reservation. Concurrent planning transactions and a full reservation-aware planning adapter remain exercises.
+The original memory test remains useful. The [durable lab](../../docs/postgres-lab.md) additionally checks the active-slot index, concurrent approval using independent pools and atomic incoming reservation. The durable planner also races two proposals under a tenant/SKU advisory transaction lock and verifies that the confirmed reservation prevents another purchase. External inventory synchronization, receipt lifecycle and broader race schedules remain exercises.

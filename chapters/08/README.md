@@ -27,3 +27,5 @@ Same body returns original receipt; conflicting body creates no effect; distinct
 ## Scope and limitations
 
 Supplier SQL uniqueness and retention need actual database/contract tests.
+
+The [PostgreSQL lab](../../docs/postgres-lab.md) also races duplicate POSTs through two independent supplier pools and rejects a conflicting payload. Controlled rollback interleavings and actual provider retention remain exercises.
