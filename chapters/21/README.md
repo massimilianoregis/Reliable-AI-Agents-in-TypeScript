@@ -1,29 +1,32 @@
 # Chapter 21 — The Complete Production Workflow
 
-Companion resources for *Reliable AI Agents in TypeScript*.
+## Return to 10:17
 
-## Start here
-
-From the repository root, use Node.js 22.16 or later. Run `npm test` for the integrated suite. For static checking run `npm install` and `npm run typecheck`.
-
-- [Relevant implementation or design](../../tests/workflow.test.ts)
-- [Integrated tests](../../tests/workflow.test.ts)
-- [Coverage and limitations](../../docs/chapter-map.md)
-
-## Focused test
+Run from the repository root with Node.js 22.16 or later:
 
 ```sh
-node --experimental-strip-types --test --test-name-pattern="HTTP commit then disconnect" tests/workflow.test.ts
+node --experimental-strip-types --test tests/chapter21.test.ts
 ```
 
-## Exercise
+The [complete executable lab](../../tests/chapter21.test.ts) follows one 12 kg mozzarella purchase through proposal, approval, a real loopback HTTP disconnect after the simulated supplier commits, and safe replay of the same intent.
 
-Run the complete suite; compare safe replay and non-idempotent lookup recovery.
+Expected application output (the test runner also adds its own diagnostics):
 
-## Expected result / solution guide
+```text
+10:17 APPROVED | 12 kg | USD 60 | supplier orders=0
+attempt 1 UNKNOWN | no local receipt | supplier orders=1
+restaurant CONFIRMED | receipt=PO-1 | attempts=2
+supplier requests=2 | committed orders=1 | receipt=PO-1
+```
 
-The modeled workflow contains ambiguity and preserves the single purchase under the stated contract.
+## Make the evidence fail
 
-## Scope and limitations
+In the final verification block, temporarily change `assert.equal(supplier.length, 1)` to `assert.equal(supplier.length, 2)`. Run the test again. It must fail: the independently observed supplier ledger contains one order, not two. Restore the original assertion and rerun. This checks the observation, not a deliberately broken runtime. To reproduce an unsafe implementation, use [Chapter 1](../01/).
 
-Integrated development milestone only; durable production integration remains unfinished.
+## Compare recovery strategies
+
+Run `npm test` to include the non-idempotent supplier case. Its ambiguous write cannot be replayed automatically; lookup may later resolve it.
+
+## Scope
+
+This lab uses a real local HTTP connection, a scripted model, trusted principal and clock fixtures, and in-memory records on both sides. The supplier does not persist across process restarts. PostgreSQL durability, multi-process recovery, production authentication and actual supplier contracts remain separate acceptance gates. See [coverage and limitations](../../docs/chapter-map.md).
